@@ -1,0 +1,23 @@
+{
+  "id": "yourname.hello",
+  "name": "Hello Iris",
+  "version": "0.1.0",
+  "api_version": "0.0.1",
+  "protocol": 2,
+  "abi": 2,
+  "author": "",
+  "description": "Hello Iris：在底栏显示计数徽标，点击或执行命令加一。",
+  "entry": "plugin.wasm",
+  "permissions": [
+    "read_state",
+    "ui_status",
+    "notifications"
+  ],
+  "commands": [
+    {
+      "id": "ping",
+      "title": "Hello Iris：触发示例命令",
+      "context_menu": true
+    }
+  ]
+}
