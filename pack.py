@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build and pack this plugin into dist/<id>-v<version>.irisplugin plus dist/SHA256SUMS.
+"""Build and pack this plugin into dist/<id>-v<version>.irisplugin plus dist/SHA256SUMS,
+and the same files unpacked in dist/dev/ for Iris developer mode (hot reload).
 
     python3 pack.py               # cargo build (if plugin.json has an entry), then pack
     python3 pack.py --no-build    # pack an already built release wasm
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -108,6 +110,14 @@ def main() -> None:
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (out / "SHA256SUMS").write_bytes(f"{digest}  {name}\n".encode())
     print(f"{archive.relative_to(ROOT)}  sha256 {digest}")
+
+    dev = out / "dev"
+    shutil.rmtree(dev, ignore_errors=True)
+    for entry, data in parts.items():
+        target = dev / entry
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    print(f"{dev.relative_to(ROOT)}/  (Iris developer mode folder)")
 
 
 if __name__ == "__main__":

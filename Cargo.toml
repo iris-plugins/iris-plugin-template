@@ -11,7 +11,7 @@ description = "An Iris plugin built from iris-plugin-template."
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-iris-plugin-sdk = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.29" }
+iris-plugin-sdk = "0.0.1"
 
 [profile.release]
 opt-level = "z"

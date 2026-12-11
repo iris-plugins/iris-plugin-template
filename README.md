@@ -27,10 +27,12 @@
 
 ```bash
 cargo test            # SDK 自带 MockHost，单测不需要 Iris
-python3 pack.py       # 构建并打包到 dist/<id>-v<version>.irisplugin 和 dist/SHA256SUMS
+python3 pack.py       # 构建并打包到 dist/<id>-v<version>.irisplugin 和 dist/SHA256SUMS，同时解包到 dist/dev/
 ```
 
-在 Iris 的「设置 → 插件 → 发现 → 手动安装 → 本地安装包…」选 `dist/` 里的文件，审核权限后即可试用。改完代码重新打包、再装一次即可。
+在 Iris 的「设置 → 插件 → 发现 → 手动安装 → 本地安装包…」选 `dist/` 里的文件，审核权限后即可试用。
+
+边改边试更快的办法（Iris v0.0.30 起）：在「设置 → 插件 → 发现」打开 **开发者模式**，点「开发目录…」选 `dist/dev/`。之后每次 `python3 pack.py`，到插件详情页点「热重载」即可，凭据和插件状态都会保留；新增权限时会重新审核。
 
 插件做什么由 `src/lib.rs` 里的 `on_event` 决定：宿主发来事件，插件返回要执行的命令。能做的事和每个权限的含义见 [开发文档](https://iris-plugins.github.io/iris-website/plugins/overview/) 和 [`plugin.json` 参考](https://iris-plugins.github.io/iris-website/reference/manifest/)。
 
@@ -53,11 +55,13 @@ python3 pack.py       # 构建并打包到 dist/<id>-v<version>.irisplugin 和 d
 
 ## 跟进 Iris 新版本
 
-SDK 固定在 `Cargo.toml` 里的 Iris 标签上。要用新版接口时，把 `tag` 改成对应的 Iris 版本，再运行：
+SDK 来自 crates.io（[`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-sdk)），版本跟随插件接口版本，不跟随 Iris 版本。SDK 出新版时运行：
 
 ```bash
 cargo update -p iris-plugin-sdk
 ```
+
+接口版本升级（`0.0.x` 的每次升级都算不兼容）时，改 `Cargo.toml` 里的版本号和 `plugin.json` 的 `api_version`。
 
 遇到问题欢迎到 [讨论区](https://github.com/iris-plugins/.github/discussions) 提问。
 
@@ -71,6 +75,7 @@ A starting point for an [Iris](https://github.com/Alpenl/iris) plugin. Click **U
 2. **Develop**: `cargo test` (the SDK ships a `MockHost`, no Iris needed), then `python3 pack.py` to build `dist/<id>-v<version>.irisplugin` and `dist/SHA256SUMS`. Install it via *Settings → Plugins → Discover → Manual install → Local package…*. Requires rustup, Python 3.9+, Iris v0.0.29+.
 3. **Release**: bump `version` in both `plugin.json` and `Cargo.toml`, then push a `v<version>` tag. The workflow tests, packs and uploads the release. Users install with `you/repo` under *Manual install → GitHub repository…* and get updates automatically.
 4. **Community directory**: keep the repository where it is and open a PR against `registry.json` in [iris-plugins/.github](https://github.com/iris-plugins/.github).
-5. **Newer Iris**: change the SDK `tag` in `Cargo.toml` and run `cargo update -p iris-plugin-sdk`.
+5. **Hot reload** (Iris v0.0.30+): turn on *Developer Mode* under *Settings → Plugins → Discover*, pick `dist/dev/` with *Dev Folder…*, then after each `python3 pack.py` press *Hot Reload* on the plugin page.
+6. **SDK updates**: the SDK comes from crates.io and follows the plugin interface version, not the Iris version; run `cargo update -p iris-plugin-sdk`, and for an interface bump change the version in `Cargo.toml` and `api_version` in `plugin.json`.
 
 Docs: [plugin overview](https://iris-plugins.github.io/iris-website/en/plugins/overview/) · [manifest reference](https://iris-plugins.github.io/iris-website/en/reference/manifest/) · questions in [Discussions](https://github.com/iris-plugins/.github/discussions).
