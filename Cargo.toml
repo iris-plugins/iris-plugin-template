@@ -11,7 +11,7 @@ description = "An Iris plugin built from iris-plugin-template."
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-iris-plugin-sdk = "0.0.1"
+iris-plugin-sdk = "0.0.2"
 
 [profile.release]
 opt-level = "z"

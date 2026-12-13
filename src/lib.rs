@@ -103,14 +103,14 @@ mod tests {
             .on_event(&mut host, scoped_event(1, gen0, ping.clone()))
             .unwrap();
         assert_eq!(cmds.len(), 2);
-        assert!(matches!(cmds[0], HostCommand::SetStatus { badge: Some(_) }));
+        assert!(matches!(&cmds[0], HostCommand::SetStatuses { badges } if badges.len() == 1));
         assert!(matches!(cmds[1], HostCommand::ShowToast { .. }));
 
         let cmds = plugin
             .on_event(&mut host, scoped_event(1, gen1, ping))
             .unwrap();
         match &cmds[0] {
-            HostCommand::SetStatus { badge: Some(b) } => assert!(b.text.ends_with("1")),
+            HostCommand::SetStatuses { badges } => assert!(badges[0].text.ends_with("1")),
             other => panic!("unexpected command: {other:?}"),
         }
 
