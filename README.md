@@ -61,7 +61,9 @@ SDK 来自 crates.io（[`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-
 cargo update -p iris-plugin-sdk
 ```
 
-接口版本升级（`0.0.43` 对应 API `0.0.3`）时，改 `Cargo.toml` 里的版本号和 `plugin.json` 的 `api_version`。
+现在的接口版本是 `0.0.3`，对应 Iris v0.0.43。接口版本升级时，改 `Cargo.toml` 里的版本号和 `plugin.json` 的 `api_version`，两者必须和 Iris 的接口版本完全一致。每次升级要改什么见 [插件开发概览](https://iris-plugins.github.io/iris-website/plugins/overview/)。
+
+想做自定义工作台（换掉整个窗口的布局），见 [工作台指南](https://iris-plugins.github.io/iris-website/plugins/workbench/)，不写 Rust 也能做。
 
 遇到问题欢迎到 [讨论区](https://github.com/iris-plugins/.github/discussions) 提问。
 
@@ -76,6 +78,7 @@ A starting point for an [Iris](https://github.com/Alpenl/iris) plugin. Click **U
 3. **Release**: bump `version` in both `plugin.json` and `Cargo.toml`, then push a `v<version>` tag. The workflow tests, packs and uploads the release. Users install with `you/repo` under *Manual install → GitHub repository…* and get updates automatically.
 4. **Community directory**: keep the repository where it is and open a PR against `registry.json` in [iris-plugins/.github](https://github.com/iris-plugins/.github).
 5. **Hot reload** (Iris v0.0.30+): turn on *Developer Mode* under *Settings → Plugins → Discover*, pick `dist/dev/` with *Dev Folder…*, then after each `python3 pack.py` press *Hot Reload* on the plugin page.
-6. **SDK updates**: the SDK comes from crates.io and follows the plugin interface version, not the Iris version; run `cargo update -p iris-plugin-sdk`, and for an interface bump change the version in `Cargo.toml` and `api_version` in `plugin.json`.
+6. **SDK updates**: the SDK comes from crates.io and follows the plugin interface version, not the Iris version; run `cargo update -p iris-plugin-sdk`, and for an interface bump change the version in `Cargo.toml` and `api_version` in `plugin.json`. The current API is `0.0.3` (Iris v0.0.43), and the versions must match exactly.
+7. **Workbenches** (Iris v0.0.43+): a plugin can replace the whole window layout, with or without Rust. See the [workbench guide](https://iris-plugins.github.io/iris-website/en/plugins/workbench/).
 
 Docs: [plugin overview](https://iris-plugins.github.io/iris-website/en/plugins/overview/) · [manifest reference](https://iris-plugins.github.io/iris-website/en/reference/manifest/) · questions in [Discussions](https://github.com/iris-plugins/.github/discussions).
