@@ -10,7 +10,7 @@
 
 - [rustup](https://rustup.rs)。`rust-toolchain.toml` 固定了 Rust 版本和 `wasm32-unknown-unknown` 目标，第一次构建时自动安装。
 - Python 3.9 及以上（macOS 自带的就行），只用来打包。
-- Iris v0.0.29 或更新版本。
+- Iris v0.0.43 或更新版本。
 
 ## 第一次改名
 
@@ -61,7 +61,7 @@ SDK 来自 crates.io（[`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-
 cargo update -p iris-plugin-sdk
 ```
 
-接口版本升级（`0.0.x` 的每次升级都算不兼容）时，改 `Cargo.toml` 里的版本号和 `plugin.json` 的 `api_version`。
+接口版本升级（`0.0.43` 对应 API `0.0.3`）时，改 `Cargo.toml` 里的版本号和 `plugin.json` 的 `api_version`。
 
 遇到问题欢迎到 [讨论区](https://github.com/iris-plugins/.github/discussions) 提问。
 
@@ -72,7 +72,7 @@ cargo update -p iris-plugin-sdk
 A starting point for an [Iris](https://github.com/Alpenl/iris) plugin. Click **Use this template** to create a repository in your own account; no Iris checkout needed.
 
 1. **Rename**: `id`, `name`, `description` and `author` in `plugin.json` (use `<you>.<name>`, never `iris.*`); `name` and `description` in `Cargo.toml`; the copyright line in `LICENSE-MIT`. The release workflow refuses to publish while the id is still `yourname.*`.
-2. **Develop**: `cargo test` (the SDK ships a `MockHost`, no Iris needed), then `python3 pack.py` to build `dist/<id>-v<version>.irisplugin` and `dist/SHA256SUMS`. Install it via *Settings → Plugins → Discover → Manual install → Local package…*. Requires rustup, Python 3.9+, Iris v0.0.29+.
+2. **Develop**: `cargo test` (the SDK ships a `MockHost`, no Iris needed), then `python3 pack.py` to build `dist/<id>-v<version>.irisplugin` and `dist/SHA256SUMS`. Install it via *Settings → Plugins → Discover → Manual install → Local package…*. Requires rustup, Python 3.9+, Iris v0.0.43+.
 3. **Release**: bump `version` in both `plugin.json` and `Cargo.toml`, then push a `v<version>` tag. The workflow tests, packs and uploads the release. Users install with `you/repo` under *Manual install → GitHub repository…* and get updates automatically.
 4. **Community directory**: keep the repository where it is and open a PR against `registry.json` in [iris-plugins/.github](https://github.com/iris-plugins/.github).
 5. **Hot reload** (Iris v0.0.30+): turn on *Developer Mode* under *Settings → Plugins → Discover*, pick `dist/dev/` with *Dev Folder…*, then after each `python3 pack.py` press *Hot Reload* on the plugin page.
