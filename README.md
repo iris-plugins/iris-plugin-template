@@ -61,7 +61,7 @@ SDK 来自 crates.io（[`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-
 cargo update -p iris-plugin-sdk
 ```
 
-现在的接口版本是 `0.0.3`，对应 Iris v0.0.43。接口版本升级时，改 `Cargo.toml` 里的版本号和 `plugin.json` 的 `api_version`，两者必须和 Iris 的接口版本完全一致。每次升级要改什么见 [插件开发概览](https://iris-plugins.github.io/iris-website/plugins/overview/)。
+模板用接口 `0.0.3`，做出来的插件能装在 Iris v0.0.43 及之后的版本上，包括接口是 `0.1.1` 的 v0.0.59，平时不用升级。用到新接口的功能时，再把 `Cargo.toml` 里的 SDK 版本和 `plugin.json` 的 `api_version` 改成同一个版本，更早的 Iris 会装不上：`0.1.0` 需要 v0.0.44，`0.1.1` 需要 v0.0.54。见 [插件开发概览](https://iris-plugins.github.io/iris-website/plugins/overview/#兼容性)。
 
 想做自定义工作台（换掉整个窗口的布局），见 [工作台指南](https://iris-plugins.github.io/iris-website/plugins/workbench/)，不写 Rust 也能做。
 
@@ -78,7 +78,7 @@ A starting point for an [Iris](https://github.com/Alpenl/iris) plugin. Click **U
 3. **Release**: bump `version` in both `plugin.json` and `Cargo.toml`, then push a `v<version>` tag. The workflow tests, packs and uploads the release. Users install with `you/repo` under *Manual install → GitHub repository…* and get updates automatically.
 4. **Community directory**: keep the repository where it is and open a PR against `registry.json` in [iris-plugins/.github](https://github.com/iris-plugins/.github).
 5. **Hot reload** (Iris v0.0.30+): turn on *Developer Mode* under *Settings → Plugins → Discover*, pick `dist/dev/` with *Dev Folder…*, then after each `python3 pack.py` press *Hot Reload* on the plugin page.
-6. **SDK updates**: the SDK comes from crates.io and follows the plugin interface version, not the Iris version; run `cargo update -p iris-plugin-sdk`, and for an interface bump change the version in `Cargo.toml` and `api_version` in `plugin.json`. The current API is `0.0.3` (Iris v0.0.43), and the versions must match exactly.
+6. **SDK updates**: the SDK comes from crates.io and follows the plugin interface version, not the Iris version; run `cargo update -p iris-plugin-sdk`. The template uses API `0.0.3`, so your plugin installs on Iris v0.0.43 and later, including v0.0.59 with API `0.1.1`; there is normally no need to upgrade. If you need a newer API, set the SDK version in `Cargo.toml` and `api_version` in `plugin.json` to the same version. Earlier Iris releases then can't install the plugin: `0.1.0` needs v0.0.44 and `0.1.1` needs v0.0.54. See [Compatibility](https://iris-plugins.github.io/iris-website/en/plugins/overview/#compatibility).
 7. **Workbenches** (Iris v0.0.43+): a plugin can replace the whole window layout, with or without Rust. See the [workbench guide](https://iris-plugins.github.io/iris-website/en/plugins/workbench/).
 
 Docs: [plugin overview](https://iris-plugins.github.io/iris-website/en/plugins/overview/) · [manifest reference](https://iris-plugins.github.io/iris-website/en/reference/manifest/) · questions in [Discussions](https://github.com/iris-plugins/.github/discussions).
